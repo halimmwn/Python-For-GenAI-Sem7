@@ -12,6 +12,7 @@ python-dotenv
 
 # Vector Database & Embeddings
 chromadb
+rank-bm25
 voyageai
 tiktoken
 
