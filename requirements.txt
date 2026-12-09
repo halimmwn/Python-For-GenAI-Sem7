@@ -9,6 +9,7 @@ httpx
 anthropic
 openai
 python-dotenv
+streamlit
 
 # Vector Database & Embeddings
 chromadb
