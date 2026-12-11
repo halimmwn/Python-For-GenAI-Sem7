@@ -1,0 +1,1 @@
+[{"model": "openai/gpt-4o-mini", "latency_ms": 820, "accuracy": 0.86}, {"model": "openai/gpt-4o", "latency_ms": 1450, "accuracy": 0.91}, {"model": "anthropic/claude-haiku-4.5", "latency_ms": 900, "accuracy": 0.89}]
