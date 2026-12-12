@@ -25,6 +25,13 @@ Semua panggilan LLM dan embedding memakai OpenAI SDK yang diarahkan ke OpenRoute
   - `POST /v1/chat`: menyusun pesan (system prompt opsional), memanggil `chat.completions.create`, lalu mengembalikan jawaban, jumlah token, dan latensi.
   - `POST /v1/chat/stream`: completion dengan `stream=True`, mengirim event SSE `token` per potongan teks, lalu `done` berisi jumlah token; error dikirim sebagai event `error`.
 
+## 19.5 chat endpoint with streaming/run_app.py
+- **Fungsi Utama**: Penggabung agar router 19.5 bisa dijalankan sebagai server.
+- **Alur Kerja**:
+  - Memuat `app` dari `19.3 core application/main.py` dan `router` dari `chat.py` dengan `importlib`.
+  - Mendaftarkan router chat ke app dengan prefix `/v1`.
+  - Dijalankan dengan `python -m uvicorn run_app:app --reload --app-dir "Bab_05_Deployment & Production\Module 19 - FastAPI for GenAI Backends\19.5 chat endpoint with streaming"`, lalu dicoba lewat `/docs` dengan header `X-API-Key: dev-key-123`.
+
 ## 19.6 rag endpoint/rag.py
 - **Fungsi Utama**: Indexing dokumen dan query RAG dengan ChromaDB in-memory.
 - **Alur Kerja**:

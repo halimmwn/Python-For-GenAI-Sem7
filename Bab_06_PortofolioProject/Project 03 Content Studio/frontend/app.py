@@ -25,7 +25,7 @@ with st.sidebar:
     ])
     tone = st.selectbox("Tone", ["professional", "conversational", "technical", "educational"])
     words = st.slider("Target Word Count", 400, 2000, 800, step=100)
-    model = st.selectbox("Model", ["openai/gpt-4o-mini", "openai/gpt-4o"])
+    model = st.selectbox("Model", ["qwen/qwen3.7-flash:free"])
     generate = st.button(
         "🚀 Generate Article",
         disabled=not (topic and keyword),

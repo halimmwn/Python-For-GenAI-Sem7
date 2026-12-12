@@ -23,7 +23,7 @@ class ContentRequest(BaseModel):
     tone: str = Field(default="professional")
     target_words: int = Field(default=800, ge=300, le=3000)
     primary_keyword: str = Field(..., min_length=2, max_length=100)
-    model: str = Field(default="openai/gpt-4o-mini")
+    model: str = Field(default="qwen/qwen3.7-flash:free")
 
 @app.post("/jobs", status_code=202)
 async def create_job(req: ContentRequest, background_tasks: BackgroundTasks) -> dict:

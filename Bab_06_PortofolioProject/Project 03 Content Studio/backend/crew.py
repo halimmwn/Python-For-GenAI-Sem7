@@ -7,7 +7,7 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-DEFAULT_LLM_MODEL = "openai/gpt-4o-mini"
+DEFAULT_LLM_MODEL = "qwen/qwen3.7-flash:free"
 
 @dataclass
 class ContentBrief:
@@ -20,10 +20,11 @@ class ContentBrief:
 def build_crew(brief: ContentBrief, model: str = DEFAULT_LLM_MODEL) -> Crew:
     """Assemble a CrewAI crew for a given content brief."""
     llm = LLM(
-        model=f"openrouter/{model}",
-        api_key=os.environ.get("OPENROUTER_API_KEY"),
-        base_url="https://openrouter.ai/api/v1",
-        temperature=0.7,
+        model=model,
+        provider="anthropic",
+        api_key=os.environ.get("XKIRO_API_KEY"),
+        base_url="https://api.xkiro.com",
+        max_tokens=4000,
     )
 
     # ── Tools ─────────────────────────────────────────────────────────────────
