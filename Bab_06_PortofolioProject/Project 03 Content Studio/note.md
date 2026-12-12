@@ -16,7 +16,7 @@ Menjalankan:
 ## backend/crew.py
 - **Fungsi Utama**: Merakit crew CrewAI berdasarkan `ContentBrief` (topik, audiens, tone, target kata, keyword utama).
 - **Alur Kerja**:
-  - Membuat `LLM` CrewAI dengan model `openrouter/<model>` (default `openai/gpt-4o-mini`), `base_url` OpenRouter, dan `OPENROUTER_API_KEY`.
+  - Membuat `LLM` CrewAI dengan `provider="anthropic"` yang diarahkan ke xKiro (`base_url` `https://api.xkiro.com`, `XKIRO_API_KEY`), model default `qwen/qwen3.7-flash:free`, dan `max_tokens=4000`. Parameter `temperature` tidak dikirim karena ditolak oleh versi Anthropic SDK yang terpasang.
   - Membuat 4 agen dengan role, goal, backstory, dan tool masing-masing: researcher (`ResearchSummaryTool`), writer dan editor (`WordCountTool`), SEO specialist (`SEOAnalyserTool` + `WordCountTool`).
   - Membuat 4 task berantai lewat `context`: research brief → artikel → hasil edit + catatan editor → artikel teroptimasi SEO + meta description + laporan SEO.
   - Menggabungkan semuanya dalam `Crew` dengan `Process.sequential`.
@@ -48,6 +48,6 @@ Menjalankan:
   - Menampilkan error bila pipeline gagal atau backend tidak bisa dihubungi.
 
 ## Konfigurasi
-- Semua panggilan LLM lewat OpenRouter (`https://openrouter.ai/api/v1`) dengan `OPENROUTER_API_KEY` dari `.env`.
+- Semua panggilan LLM lewat xKiro (`https://api.xkiro.com`, format Anthropic) dengan `XKIRO_API_KEY` dari `.env`; pilihan model di frontend hanya `qwen/qwen3.7-flash:free`.
 - Pilihan model di frontend dikirim ke `/jobs`, tetapi `main.py` belum meneruskannya ke `build_crew`, sehingga crew selalu memakai model default.
 - `CONTENT_BACKEND_URL` (default `http://localhost:8000`) untuk frontend.
